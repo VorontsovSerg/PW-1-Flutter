@@ -13,12 +13,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class GameEnginesPage extends StatefulWidget {
-  @override
-  _GameEnginesPageState createState() => _GameEnginesPageState();
-}
-
-class _GameEnginesPageState extends State<GameEnginesPage> {
+class GameEnginesPage extends StatelessWidget {
   final List<String> _images = [
     'assets/images/unity.png',
     'assets/images/unreal.png',
@@ -26,13 +21,14 @@ class _GameEnginesPageState extends State<GameEnginesPage> {
     'assets/images/gamemaker.png',
     'assets/images/cryengine.png',
   ];
-  int _currentIndex = 0;
 
-  void _changeImage() {
-    setState(() {
-      _currentIndex = (_currentIndex + 1) % _images.length;
-    });
-  }
+  final List<Map<String, String>> _engines = [
+    {'name': 'Unity', 'desc': 'универсальный движок для 2D/3D игр, популярен среди инди-разработчиков.'},
+    {'name': 'Unreal Engine', 'desc': 'мощный для высококачественной графики, используется в AAA-играх.'},
+    {'name': 'Godot', 'desc': 'открытый исходный код, бесплатный, подходит для 2D и 3D.'},
+    {'name': 'GameMaker', 'desc': 'простой для 2D-игр, не требует глубокого программирования.'},
+    {'name': 'CryEngine', 'desc': 'фокус на реалистичной графике и открытых мирах.'},
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -65,43 +61,69 @@ class _GameEnginesPageState extends State<GameEnginesPage> {
             ),
             SizedBox(height: 20),
 
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Expanded(
-                  flex: 1,
-                  child: Container(
-                    height: 250,
-                    child: GestureDetector(
-                      onTap: _changeImage,
-                      child: Image.asset(
-                        _images[_currentIndex],
-                        fit: BoxFit.contain,
+            // Горизонтальный ListView
+            SizedBox(
+              height: 100,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: _images.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10.0),
+                      child: SizedBox(
+                        width: 100,
+                        height: 100,
+                        child: Image.asset(
+                          _images[index],
+                          fit: BoxFit.contain,
+                        ),
                       ),
                     ),
-                  ),
-                ),
-                SizedBox(width: 16),
-                Expanded(
-                  flex: 2,
-                  child: Text(
-                    'Популярные игровые движки:\n'
-                        '1. Unity — универсальный движок для 2D/3D игр, популярен среди инди-разработчиков.\n'
-                        '2. Unreal Engine — мощный для высококачественной графики, используется в AAA-играх.\n'
-                        '3. Godot — открытый исходный код, бесплатный, подходит для 2D и 3D.\n'
-                        '4. GameMaker — простой для 2D-игр, не требует глубокого программирования.\n'
-                        '5. CryEngine — фокус на реалистичной графике и открытых мирах.',
-                    style: TextStyle(fontSize: 16),
-                    textAlign: TextAlign.left,
-                  ),
-                ),
-              ],
+                  );
+                },
+              ),
+            ),
+            SizedBox(height: 20),
+
+            // Вертикальный ListView
+            Expanded(
+              child: ListView.builder(
+                itemCount: _engines.length,
+                itemBuilder: (context, index) {
+                  final engine = _engines[index];
+                  return GestureDetector(
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(engine['name']!)),
+                      );
+                    },
+                    child: Card(
+                      margin: const EdgeInsets.symmetric(vertical: 4.0),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          children: [
+                            Icon(Icons.gamepad, color: Colors.blue),
+                            SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                '${engine['name']} — ${engine['desc']}',
+                                style: TextStyle(fontSize: 16),
+                              ),
+                            ),
+                            SizedBox(width: 8),
+                            Icon(Icons.check_circle, color: Colors.green),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
 
-            Expanded(
-              child: SizedBox(),
-            ),
             Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
