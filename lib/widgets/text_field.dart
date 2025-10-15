@@ -7,8 +7,8 @@ class CustomTextField extends StatefulWidget {
   final TextEditingController controller;
   final FocusNode? focusNode;
   final FocusNode? nextFocusNode;
-  final String? validatorType; // 'name', 'email', 'password', 'confirm'
-  final String? passwordToMatch; // For 'confirm' type
+  final String? validatorType;
+  final String? passwordToMatch;
 
   const CustomTextField({
     super.key,
@@ -43,7 +43,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       }
     } else if (widget.validatorType == 'password') {
       if (!RegExp(r'^(?=.*[a-zA-Z])(?=.*\d)(?=.*[+\-_])[a-zA-Z\d+\-_]{6,}$').hasMatch(value)) {
-        return 'Пароль: минимум 6 символов, буквы, цифры, +_-';
+        return 'Пароль должен содержать минимум 6 символов, буквы, цифры и один из символов (+, -, _)';
       }
     } else if (widget.validatorType == 'confirm') {
       if (value != widget.passwordToMatch) {

@@ -49,7 +49,7 @@ flutter:
     - assets/images/godot.png
     - assets/images/gamemaker.png
     - assets/images/cryengine.png
-    - assets/images/avatar.jpg
+    - assets/images/avatar.png
   fonts:
     - family: Wizard
       fonts:
